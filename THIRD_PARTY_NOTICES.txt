@@ -1,0 +1,22 @@
+Enshrouded Korean adaptive patch
+
+The C# engine and PowerShell/CMD installer sources are distributed under
+GNU GPL version 3. Complete sources are shipped in this package.
+See KFC-PARSER-LICENSE.txt for the license text.
+
+KFC file format and content-hash algorithm reference:
+Brabb3l/kfc-parser, GNU GPL version 3
+https://github.com/Brabb3l/kfc-parser
+https://github.com/Brabb3l/kfc-parser/blob/main/crates/kfc-base/src/hash/content.rs
+
+Compression library: Zstandard 1.5.7, Copyright (c) Meta Platforms, Inc. and affiliates.
+The bundled official x64 libzstd.dll is redistributed under the BSD license
+in ZSTANDARD-LICENSE.txt. It is used only by this installer for compression;
+it is never copied into the game directory or injected as a game loader.
+Official source and prebuilt release:
+https://github.com/facebook/zstd/releases/tag/v1.5.7
+https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-v1.5.7-win64.zip
+Official ZIP SHA256: acb4e8111511749dc7a3ebedca9b04190e37a17afeb73f55d4425dbf0b90fad9
+Bundled DLL SHA256: 8f07e1112ed283e5cd2798833e9a3c32d8961381bc36da04af57a1b0ca9bd40b
+
+No EXE file, game executable, or game data is included in this distribution.

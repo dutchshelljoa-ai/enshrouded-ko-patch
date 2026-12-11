@@ -1,0 +1,577 @@
+{
+  "steamBuild": 27093864,
+  "sourceVersion": "1317040|^/game38/branches/release_1.0|2026-12-02T16:26:28.209992Z",
+  "journalCollectionsReviewed": 294,
+  "journalPagesReviewed": 525,
+  "additionalWorldReadablesReviewed": 7,
+  "reviewedStrings": 1358,
+  "changedStrings": 455,
+  "preservedAfterReview": 903,
+  "inheritedPatchRows": 3315,
+  "excludedWorldInstances": [
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_08",
+      "titleId": 2460330924,
+      "bodyId": 2811834224,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_event_2025_Ministory_SummerContest_playerNames_01",
+      "titleId": 282708604,
+      "bodyId": 4100202230,
+      "reason": "건축 행사 참가자 이름과 기념문"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_05",
+      "titleId": 136823915,
+      "bodyId": 1406361011,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "8kProp_Signpost_Tutorial_DeepFog",
+      "titleId": 3164016824,
+      "bodyId": 3320931047,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "LoreText_event_2024_Ministory_HalloweenContest_playerNames_03",
+      "titleId": 2080943876,
+      "bodyId": 592674203,
+      "reason": "건축 행사 참가자 이름과 기념문"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_20",
+      "titleId": 445647025,
+      "bodyId": 939228327,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_04",
+      "titleId": 136823915,
+      "bodyId": 369924718,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_36",
+      "titleId": 3347581111,
+      "bodyId": 887959913,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_29",
+      "titleId": 409967715,
+      "bodyId": 2024887945,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_01",
+      "titleId": 136823915,
+      "bodyId": 2117448176,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_13",
+      "titleId": 2371258495,
+      "bodyId": 1428321432,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_14",
+      "titleId": 2371258495,
+      "bodyId": 3540398059,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_16",
+      "titleId": 2371258495,
+      "bodyId": 1666587786,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_41",
+      "titleId": 3347581111,
+      "bodyId": 2005621968,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_event_2026_Ministory_waterBuildingContest_playerNames_01",
+      "titleId": 1907340453,
+      "bodyId": 1080747876,
+      "reason": "건축 행사 참가자 이름과 기념문"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_11",
+      "titleId": 48181772,
+      "bodyId": 3894533788,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_18",
+      "titleId": 3889837874,
+      "bodyId": 3460068907,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_event_2024_Ministory_HalloweenContest_playerNames_02",
+      "titleId": 2969277509,
+      "bodyId": 3163179967,
+      "reason": "건축 행사 참가자 이름과 기념문"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_17",
+      "titleId": 3889837874,
+      "bodyId": 3973823832,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_28",
+      "titleId": 3235306970,
+      "bodyId": 3129473402,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_23",
+      "titleId": 2956304128,
+      "bodyId": 2983024820,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_47",
+      "titleId": 3347581111,
+      "bodyId": 2520415666,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_15",
+      "titleId": 2371258495,
+      "bodyId": 3315498451,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_21",
+      "titleId": 3973959211,
+      "bodyId": 3531474911,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_33",
+      "titleId": 3347581111,
+      "bodyId": 3740871883,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "Prop_Signpost_Tutorial_Boss_Chests",
+      "titleId": 3373106126,
+      "bodyId": 2387877794,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "LoreText_event_2026_Ministory_chineseBuildingContest_playerNames_01",
+      "titleId": 1863137887,
+      "bodyId": 2755407057,
+      "reason": "건축 행사 참가자 이름과 기념문"
+    },
+    {
+      "templateName": "Prop_Signpost_Tutorial_PlayerBase02",
+      "titleId": 1378632027,
+      "bodyId": 2387877794,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "LoreText_coldHeights_Ministory_39_communityQuest_treasureHunt_2025_riddle_03_orpheus",
+      "titleId": 3290750108,
+      "bodyId": 1877155083,
+      "reason": "현재 영어·한국어 테이블에 본문 키가 없는 표지 또는 행사 소품"
+    },
+    {
+      "templateName": "8kProp_Signpost_Tutorial_Fog",
+      "titleId": 1604109875,
+      "bodyId": 1303802647,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "Prop_Signpost_Tutorial_Climb",
+      "titleId": 3918780624,
+      "bodyId": 2387877794,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "LoreText_coldHeights_Ministory_39_communityQuest_treasureHunt_2025_riddle_04_ony",
+      "titleId": 3480426546,
+      "bodyId": 1877155083,
+      "reason": "현재 영어·한국어 테이블에 본문 키가 없는 표지 또는 행사 소품"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_09",
+      "titleId": 2460330924,
+      "bodyId": 2216917926,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_event_2026_Ministory_chineseBuildingContest_playerNames_03",
+      "titleId": 3777553394,
+      "bodyId": 94449419,
+      "reason": "건축 행사 참가자 이름과 기념문"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_07",
+      "titleId": 136823915,
+      "bodyId": 2127605878,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_26",
+      "titleId": 3235306970,
+      "bodyId": 2070753539,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_12",
+      "titleId": 2581939817,
+      "bodyId": 3280427939,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "Base_Model_Static_Lore",
+      "titleId": 969898882,
+      "bodyId": 3974212821,
+      "reason": "단일 공용 라벨을 참조하는 기본 소품"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_03",
+      "titleId": 136823915,
+      "bodyId": 453707706,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_27",
+      "titleId": 3235306970,
+      "bodyId": 303216522,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_38",
+      "titleId": 3347581111,
+      "bodyId": 2935251640,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_48",
+      "titleId": 3347581111,
+      "bodyId": 1999478638,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_19",
+      "titleId": 3889837874,
+      "bodyId": 1517139753,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_event_2026_Ministory_waterBuildingContest_playerNames_03",
+      "titleId": 1976593984,
+      "bodyId": 4233241572,
+      "reason": "건축 행사 참가자 이름과 기념문"
+    },
+    {
+      "templateName": "LoreText_event_2025_Ministory_SummerContest_playerNames_02",
+      "titleId": 671385391,
+      "bodyId": 151959141,
+      "reason": "건축 행사 참가자 이름과 기념문"
+    },
+    {
+      "templateName": "Prop_Signpost_Tutorial_Flamealtar",
+      "titleId": 1716467475,
+      "bodyId": 2387877794,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "Prop_Signpost_Tutorial_BuildingMode",
+      "titleId": 3910916471,
+      "bodyId": 2387877794,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_46",
+      "titleId": 3347581111,
+      "bodyId": 2587041912,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_25",
+      "titleId": 3235306970,
+      "bodyId": 3003849564,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "Prop_Signpost_Tutorial_Equipment",
+      "titleId": 2743640123,
+      "bodyId": 2387877794,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "Prop_Signpost_Tutorial_Blocked_Gate",
+      "titleId": 3124651628,
+      "bodyId": 2387877794,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_44",
+      "titleId": 3347581111,
+      "bodyId": 2868293349,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_37",
+      "titleId": 3347581111,
+      "bodyId": 4188083097,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_TEST_Laura_Audio",
+      "titleId": 3793360520,
+      "bodyId": 3552604531,
+      "reason": "개발용 시험 표지"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_31",
+      "titleId": 628174474,
+      "bodyId": 713709689,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "Prop_Signpost_Tutorial_Terraforming",
+      "titleId": 3805007266,
+      "bodyId": 2387877794,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_42",
+      "titleId": 3347581111,
+      "bodyId": 2978495248,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "Prop_Signpost_Tutorial_Flame_AwakeningChamber",
+      "titleId": 2965421105,
+      "bodyId": 2387877794,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "8kProp_Signpost_Tutorial_Tower",
+      "titleId": 3148254042,
+      "bodyId": 2939488450,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "prop_ancient_obelisk",
+      "titleId": 2965421105,
+      "bodyId": 2965421105,
+      "reason": "단일 공용 라벨을 참조하는 기본 소품"
+    },
+    {
+      "templateName": "Base_Model_Static_Sign_Read_Interaction",
+      "titleId": 1849518227,
+      "bodyId": 2387877794,
+      "reason": "단일 공용 라벨을 참조하는 기본 소품"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_43",
+      "titleId": 3347581111,
+      "bodyId": 2219694436,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "Prop_Signpost_Tutorial_Ressources",
+      "titleId": 1756682050,
+      "bodyId": 2387877794,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_24",
+      "titleId": 2956304128,
+      "bodyId": 990837483,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_30",
+      "titleId": 391942053,
+      "bodyId": 1833636855,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "8kProp_Lore_TowerGrassland_MapMarkers_Unlock",
+      "titleId": 969898882,
+      "bodyId": 3974212821,
+      "reason": "단일 공용 라벨을 참조하는 기본 소품"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_22",
+      "titleId": 3973959211,
+      "bodyId": 1840549000,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "Prop_Signpost_Tutorial_Hook_Swing",
+      "titleId": 707827442,
+      "bodyId": 2387877794,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_10",
+      "titleId": 2460330924,
+      "bodyId": 3632424892,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_Desert_Ministory_01_underGroundTemple",
+      "titleId": 875481389,
+      "bodyId": 1506026213,
+      "reason": "현재 영어·한국어 테이블에 본문 키가 없는 표지 또는 행사 소품"
+    },
+    {
+      "templateName": "Base_Props_Signpost_Tutorial",
+      "titleId": 1849518227,
+      "bodyId": 2387877794,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_45",
+      "titleId": 3347581111,
+      "bodyId": 745149639,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_coldHeights_Ministory_39_communityQuest_treasureHunt_2025_riddle_02_polaris",
+      "titleId": 1111090115,
+      "bodyId": 1877155083,
+      "reason": "현재 영어·한국어 테이블에 본문 키가 없는 표지 또는 행사 소품"
+    },
+    {
+      "templateName": "Prop_Signpost_Tutorial_PlayerHubs",
+      "titleId": 1379651317,
+      "bodyId": 2387877794,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_06",
+      "titleId": 136823915,
+      "bodyId": 4118543291,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_35",
+      "titleId": 3347581111,
+      "bodyId": 3835469201,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_event_2024_Ministory_HalloweenContest_playerNames_01",
+      "titleId": 2590091296,
+      "bodyId": 1628023108,
+      "reason": "건축 행사 참가자 이름과 기념문"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_32",
+      "titleId": 1443640042,
+      "bodyId": 172863188,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "Prop_KnowledgeTest_Snippet2",
+      "titleId": 3932004249,
+      "bodyId": 314651198,
+      "reason": "개발용 시험 표지"
+    },
+    {
+      "templateName": "Prop_Signpost_Tutorial_Combat",
+      "titleId": 4280609426,
+      "bodyId": 2387877794,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "8kProp_Signpost_Tutorial_Well",
+      "titleId": 2723798263,
+      "bodyId": 956716282,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "LoreText_TEST",
+      "titleId": 3793360520,
+      "bodyId": 3552604531,
+      "reason": "개발용 시험 표지"
+    },
+    {
+      "templateName": "LoreText_TEST_Laura",
+      "titleId": 3793360520,
+      "bodyId": 3552604531,
+      "reason": "개발용 시험 표지"
+    },
+    {
+      "templateName": "Prop_Signpost_Tutorial_Hook_Pull",
+      "titleId": 1236614329,
+      "bodyId": 2387877794,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "LoreText_event_2026_Ministory_waterBuildingContest_playerNames_02",
+      "titleId": 579036609,
+      "bodyId": 1226102838,
+      "reason": "건축 행사 참가자 이름과 기념문"
+    },
+    {
+      "templateName": "LoreText_event_2026_Ministory_chineseBuildingContest_playerNames_02",
+      "titleId": 2120847017,
+      "bodyId": 1314632704,
+      "reason": "건축 행사 참가자 이름과 기념문"
+    },
+    {
+      "templateName": "Prop_Signpost_Tutorial_Fog",
+      "titleId": 1604109875,
+      "bodyId": 2387877794,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_02",
+      "titleId": 136823915,
+      "bodyId": 3854421744,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_40",
+      "titleId": 3347581111,
+      "bodyId": 3107612958,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_coldHeights_Ministory_39_communityQuest_treasureHunt_2025_riddle_01_mae",
+      "titleId": 3543996043,
+      "bodyId": 1877155083,
+      "reason": "현재 영어·한국어 테이블에 본문 키가 없는 표지 또는 행사 소품"
+    },
+    {
+      "templateName": "Prop_Signpost_Tutorial_Dungeons",
+      "titleId": 2046687011,
+      "bodyId": 2387877794,
+      "reason": "조작 안내·튜토리얼"
+    },
+    {
+      "templateName": "8kProp_Lore_TowerGrassland_FastTravel_Unlock",
+      "titleId": 969898882,
+      "bodyId": 3974212821,
+      "reason": "단일 공용 라벨을 참조하는 기본 소품"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_34",
+      "titleId": 3347581111,
+      "bodyId": 3235666338,
+      "reason": "제작진 이름과 헌사"
+    },
+    {
+      "templateName": "LoreText_general_creditsDungeon_namePlaque_39",
+      "titleId": 3347581111,
+      "bodyId": 3833461391,
+      "reason": "제작진 이름과 헌사"
+    }
+  ]
+}

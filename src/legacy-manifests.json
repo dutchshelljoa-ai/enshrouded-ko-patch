@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 1,
+  "currentOriginal": {
+    "steamBuild": "27234833",
+    "files": [
+      {
+        "name": "enshrouded.exe",
+        "size": 35728968,
+        "sha256": "598f0973a2bc5752f0e9ce1f70a5fccbe1387f9b9a0a19100b8aa80dabdf21d6"
+      },
+      {
+        "name": "enshrouded.kfc",
+        "size": 9469952,
+        "sha256": "4c77a2a2b682a48d28d4979504fd829efe1bb680243e2737abe649b408a6cbc5"
+      },
+      {
+        "name": "enshrouded.kfc_resources",
+        "size": 217018368,
+        "sha256": "074174706d537846f302fa14747b53eb1dafea14b09740988f5914a711a1d288"
+      },
+      {
+        "name": "enshrouded_054.dat",
+        "size": 1045348352,
+        "sha256": "f246684a79a88974299931523c16cb8152cf043fbd2c17e3535d587640b74350"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "steamBuild": "25936191",
+      "sourceVersion": "1265863|^/game38/branches/release_1.0|2026-10-14T14:03:32.164608Z",
+      "manifestSha256": "daead7251d9f098fdb42ce683080a74967da1d257ecd894b4fdc501eee2ed082",
+      "files": [
+        {
+          "name": "enshrouded.kfc",
+          "size": 9392128,
+          "sha256": "7f5f114e2f7734919f28b0b4f024b3d5ab77881e06a2e71defff82f46ca5e653"
+        },
+        {
+          "name": "enshrouded.kfc_resources",
+          "size": 214528000,
+          "sha256": "22f4c0bce074e45ccefcab9d7964fda557b2b41d30a671fd5312657ef3da6bb8"
+        },
+        {
+          "name": "enshrouded_055.dat",
+          "size": 2072576,
+          "sha256": "5abde71ddf4576c6f4134a8d1cd06e52557779802850d476eddf6c458451df1d"
+        },
+        {
+          "name": "enshrouded_056.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_057.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_058.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_059.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_060.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_061.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_062.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_063.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "requiredOriginalFiles": [
+        {
+          "name": "enshrouded.kfc",
+          "size": 9392128,
+          "sha256": "50a1346e18f14f708b244147f8e0263db6a416fb05e0c89aec69260dab61d861"
+        },
+        {
+          "name": "enshrouded.kfc_resources",
+          "size": 214523904,
+          "sha256": "1257ec004fde5e4304dd4bd7629071ebf3f48e054c3f1994a75ef314ba9e7a8b"
+        },
+        {
+          "name": "enshrouded.exe",
+          "size": 35322952,
+          "sha256": "b331a6d037c5c79314b57ec49f2f4958db89dc5a637d925aeb9ec576b1f64ba7"
+        },
+        {
+          "name": "enshrouded_053.dat",
+          "size": 1038438400,
+          "sha256": "0df19c42559eba0cc66ddd5837f0552ae757794ec3a00fc91fc8b199ceee31a8"
+        }
+      ],
+      "acceptedBackupManifestHashes": [
+        "daead7251d9f098fdb42ce683080a74967da1d257ecd894b4fdc501eee2ed082"
+      ],
+      "backupName": "_Enshrouded_KO_Backup_25936191"
+    },
+    {
+      "steamBuild": "25936191",
+      "sourceVersion": "1265863|^/game38/branches/release_1.0|2026-10-14T14:03:32.164608Z",
+      "manifestSha256": "925d4fdbf965056353988bd7effa2795cfd62dd0dace5c77c269105e4863860e",
+      "files": [
+        {
+          "name": "enshrouded.kfc",
+          "size": 9392128,
+          "sha256": "0a22f45961762cfe463400bd291dc8633e35b51dd7460feebbf7d920060e4da5"
+        },
+        {
+          "name": "enshrouded.kfc_resources",
+          "size": 214528000,
+          "sha256": "fbe2c9a962fc4af6759fa3f30dbd3c3e78b56e7f7bb477f5d381374b6692ea0a"
+        },
+        {
+          "name": "enshrouded_055.dat",
+          "size": 2060288,
+          "sha256": "bb7fcb7d61314151032aad9afc5e7aad45f29f479b1d54115135688ed23ca5e6"
+        },
+        {
+          "name": "enshrouded_056.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_057.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_058.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_059.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_060.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_061.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_062.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_063.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "requiredOriginalFiles": [
+        {
+          "name": "enshrouded.kfc",
+          "size": 9392128,
+          "sha256": "50a1346e18f14f708b244147f8e0263db6a416fb05e0c89aec69260dab61d861"
+        },
+        {
+          "name": "enshrouded.kfc_resources",
+          "size": 214523904,
+          "sha256": "1257ec004fde5e4304dd4bd7629071ebf3f48e054c3f1994a75ef314ba9e7a8b"
+        },
+        {
+          "name": "enshrouded.exe",
+          "size": 35322952,
+          "sha256": "b331a6d037c5c79314b57ec49f2f4958db89dc5a637d925aeb9ec576b1f64ba7"
+        },
+        {
+          "name": "enshrouded_053.dat",
+          "size": 1038438400,
+          "sha256": "0df19c42559eba0cc66ddd5837f0552ae757794ec3a00fc91fc8b199ceee31a8"
+        }
+      ],
+      "acceptedBackupManifestHashes": [
+        "925d4fdbf965056353988bd7effa2795cfd62dd0dace5c77c269105e4863860e"
+      ],
+      "backupName": "_Enshrouded_KO_Backup_25936191"
+    },
+    {
+      "steamBuild": "25936191",
+      "sourceVersion": "1265863|^/game38/branches/release_1.0|2026-10-14T14:03:32.164608Z",
+      "manifestSha256": "4e48336d716bcdd8cb681cb802c5c1aa928d8177f95cf6ac2851f89ed6c86f27",
+      "files": [
+        {
+          "name": "enshrouded.kfc",
+          "size": 9392128,
+          "sha256": "b9114502bbf2acdaad8da530eb659d791121263ef56280d9f409eeb1308bbca8"
+        },
+        {
+          "name": "enshrouded.kfc_resources",
+          "size": 215756800,
+          "sha256": "d129f614d7dac3d5f6fe38f33856921a9b34cfb3faaf94775094f603ab938992"
+        },
+        {
+          "name": "enshrouded_055.dat",
+          "size": 2068480,
+          "sha256": "be8fd54130909d97e170d7971ad0c445c95e5e619bfebb452df4a394960058f5"
+        },
+        {
+          "name": "enshrouded_056.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_057.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_058.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_059.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_060.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_061.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_062.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_063.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "requiredOriginalFiles": [
+        {
+          "name": "enshrouded.kfc",
+          "size": 9392128,
+          "sha256": "50a1346e18f14f708b244147f8e0263db6a416fb05e0c89aec69260dab61d861"
+        },
+        {
+          "name": "enshrouded.kfc_resources",
+          "size": 214523904,
+          "sha256": "1257ec004fde5e4304dd4bd7629071ebf3f48e054c3f1994a75ef314ba9e7a8b"
+        },
+        {
+          "name": "enshrouded.exe",
+          "size": 35322952,
+          "sha256": "b331a6d037c5c79314b57ec49f2f4958db89dc5a637d925aeb9ec576b1f64ba7"
+        },
+        {
+          "name": "enshrouded_053.dat",
+          "size": 1038438400,
+          "sha256": "0df19c42559eba0cc66ddd5837f0552ae757794ec3a00fc91fc8b199ceee31a8"
+        }
+      ],
+      "acceptedBackupManifestHashes": [
+        "4e48336d716bcdd8cb681cb802c5c1aa928d8177f95cf6ac2851f89ed6c86f27"
+      ],
+      "backupName": "_Enshrouded_KO_Backup_25936191"
+    },
+    {
+      "steamBuild": "25966634",
+      "sourceVersion": "1267041|^/game38/branches/release_1.0|2026-10-15T17:07:04.598331Z",
+      "manifestSha256": "b0d05cf2a46ead5a2afc498c7b73e0c1a7331b1214e7d8f422a37fae408d64de",
+      "files": [
+        {
+          "name": "enshrouded.kfc",
+          "size": 9392128,
+          "sha256": "c145e184b6a49f4206711e32c1fca8eef98d2c7ced5f1c4ab2ec75444554c983"
+        },
+        {
+          "name": "enshrouded.kfc_resources",
+          "size": 215764992,
+          "sha256": "02ed252e7dd00e0feb1605f02dde0df47f1e64dfd5f878a369c345fa687e1eea"
+        },
+        {
+          "name": "enshrouded_055.dat",
+          "size": 2068480,
+          "sha256": "be8fd54130909d97e170d7971ad0c445c95e5e619bfebb452df4a394960058f5"
+        },
+        {
+          "name": "enshrouded_056.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_057.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_058.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_059.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_060.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_061.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_062.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_063.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "requiredOriginalFiles": [
+        {
+          "name": "enshrouded.kfc",
+          "size": 9392128,
+          "sha256": "13ca8dace2ddc52e6f83800f6bbd70ef1b1ecc052ed2954ef147eede2b655ec9"
+        },
+        {
+          "name": "enshrouded.kfc_resources",
+          "size": 214532096,
+          "sha256": "790f0e312506ed8289c057a1dcda82a5f883d6c43c221e20f680a991975f8fc4"
+        },
+        {
+          "name": "enshrouded.exe",
+          "size": 35323464,
+          "sha256": "4d6d43ea4a91e71c82d60b045dde932179c99e32e40657efe374688b2933589a"
+        },
+        {
+          "name": "enshrouded_053.dat",
+          "size": 1038438400,
+          "sha256": "c9b5780af260117d012f6442f5dfec5623906d5eb57e934728beda8cd3ba9645"
+        }
+      ],
+      "acceptedBackupManifestHashes": [
+        "b0d05cf2a46ead5a2afc498c7b73e0c1a7331b1214e7d8f422a37fae408d64de"
+      ],
+      "backupName": "_Enshrouded_KO_Backup_25966634"
+    },
+    {
+      "steamBuild": "25966634",
+      "sourceVersion": "1267041|^/game38/branches/release_1.0|2026-10-15T17:07:04.598331Z",
+      "manifestSha256": "4566df735b013aab5f23bab7b7e0ff2b0577d6413d1a7586eafc2a3045d7820e",
+      "files": [
+        {
+          "name": "enshrouded.kfc",
+          "size": 9392128,
+          "sha256": "0795cd2b91134aafdc88e12de8627cd55a45b3d7089be6228a225f78728bb56d"
+        },
+        {
+          "name": "enshrouded.kfc_resources",
+          "size": 215764992,
+          "sha256": "4c77a9368421f3c039a4883eafe00935b4c87141975831cceb38565a57eb8cef"
+        },
+        {
+          "name": "enshrouded_055.dat",
+          "size": 2072576,
+          "sha256": "fb709aec1673f236b2bbc8d09f749aec6338e4ad60b58732ace75294c41a625a"
+        },
+        {
+          "name": "enshrouded_056.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_057.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_058.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_059.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_060.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_061.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_062.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_063.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "requiredOriginalFiles": [
+        {
+          "name": "enshrouded.kfc",
+          "size": 9392128,
+          "sha256": "13ca8dace2ddc52e6f83800f6bbd70ef1b1ecc052ed2954ef147eede2b655ec9"
+        },
+        {
+          "name": "enshrouded.kfc_resources",
+          "size": 214532096,
+          "sha256": "790f0e312506ed8289c057a1dcda82a5f883d6c43c221e20f680a991975f8fc4"
+        },
+        {
+          "name": "enshrouded.exe",
+          "size": 35323464,
+          "sha256": "4d6d43ea4a91e71c82d60b045dde932179c99e32e40657efe374688b2933589a"
+        },
+        {
+          "name": "enshrouded_053.dat",
+          "size": 1038438400,
+          "sha256": "c9b5780af260117d012f6442f5dfec5623906d5eb57e934728beda8cd3ba9645"
+        }
+      ],
+      "acceptedBackupManifestHashes": [
+        "4566df735b013aab5f23bab7b7e0ff2b0577d6413d1a7586eafc2a3045d7820e",
+        "b0d05cf2a46ead5a2afc498c7b73e0c1a7331b1214e7d8f422a37fae408d64de"
+      ],
+      "backupName": "_Enshrouded_KO_Backup_25966634"
+    },
+    {
+      "steamBuild": "25966634",
+      "sourceVersion": "1267041|^/game38/branches/release_1.0|2026-10-15T17:07:04.598331Z",
+      "manifestSha256": "6882a7a802b6220dd3cb10bdb7ed3de6719452a5f0a9b35c5ba393245bf7103f",
+      "files": [
+        {
+          "name": "enshrouded.kfc",
+          "size": 9392128,
+          "sha256": "033e46815a507e05dd022a3db1877c12e6fb6fc9559f4b65c92c2ca73512978d"
+        },
+        {
+          "name": "enshrouded.kfc_resources",
+          "size": 215764992,
+          "sha256": "1112972b35c51f704ed3a5841dcba6e09d7f38067ced5045b741bd2a7ff29e0f"
+        },
+        {
+          "name": "enshrouded_055.dat",
+          "size": 2072576,
+          "sha256": "ef9c5cf73c25f17d3581f9c67801575597a54b05c03378279b56f6e52e94c57c"
+        },
+        {
+          "name": "enshrouded_056.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_057.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_058.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_059.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_060.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_061.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_062.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "enshrouded_063.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "requiredOriginalFiles": [
+        {
+          "name": "enshrouded.kfc",
+          "size": 9392128,
+          "sha256": "13ca8dace2ddc52e6f83800f6bbd70ef1b1ecc052ed2954ef147eede2b655ec9"
+        },
+        {
+          "name": "enshrouded.kfc_resources",
+          "size": 214532096,
+          "sha256": "790f0e312506ed8289c057a1dcda82a5f883d6c43c221e20f680a991975f8fc4"
+        },
+        {
+          "name": "enshrouded.exe",
+          "size": 35323464,
+          "sha256": "4d6d43ea4a91e71c82d60b045dde932179c99e32e40657efe374688b2933589a"
+        },
+        {
+          "name": "enshrouded_053.dat",
+          "size": 1038438400,
+          "sha256": "c9b5780af260117d012f6442f5dfec5623906d5eb57e934728beda8cd3ba9645"
+        }
+      ],
+      "acceptedBackupManifestHashes": [
+        "6882a7a802b6220dd3cb10bdb7ed3de6719452a5f0a9b35c5ba393245bf7103f",
+        "b0d05cf2a46ead5a2afc498c7b73e0c1a7331b1214e7d8f422a37fae408d64de",
+        "4566df735b013aab5f23bab7b7e0ff2b0577d6413d1a7586eafc2a3045d7820e"
+      ],
+      "backupName": "_Enshrouded_KO_Backup_25966634"
+    }
+  ]
+}
