@@ -26,7 +26,7 @@ $script:CurrentStep = 0
 $script:DetectedDirectory = ''
 $script:DetectedBackup = ''
 $script:ExitCode = 0
-$script:InstallerRevision = 8
+$script:InstallerRevision = 9
 $script:EngineUpdateRequired = $false
 $script:RecommendedCmdUrl = ''
 
@@ -233,10 +233,10 @@ function Quote-Argument([string]$Value) {
 }
 function Show-Banner {
     if ($Mode -eq 'Locate' -or $ElevatedChild) { return }
-    try { $Host.UI.RawUI.WindowTitle = 'Enshrouded - 한국어 동적 자동 패치 (R8)' } catch { }
+    try { $Host.UI.RawUI.WindowTitle = 'Enshrouded - 한국어 동적 자동 패치 (R9)' } catch { }
     Say ''
     Say ' ============================================================' Cyan
-    Say '  ENSHROUDED  |  한국어 동적 자동 패치 (R8)' White
+    Say '  ENSHROUDED  |  한국어 동적 자동 패치 (R9)' White
     $sub = if ($Mode -eq 'Restore') { '  설치 전 원본으로 복구' } elseif ($Offline) { '  오프라인 모드 - 내장 번역으로 현재 빌드 동적 패치' } else { '  최신 번역 사전 확인 후 현재 Steam 빌드에 자동 패치' }
     Say $sub Cyan
     Say ' ============================================================' Cyan
@@ -692,21 +692,59 @@ function Get-KfcContainerCount([string]$Directory) {
         return [int][BitConverter]::ToUInt32($buf, 28)
     } finally { $fs.Dispose() }
 }
+function Add-KnownDatSignature([Collections.Generic.HashSet[string]]$Set, $Row) {
+    if ($null -eq $Row) { return }
+    $name = [string](Optional $Row 'name' '')
+    if ($name -cnotmatch '^enshrouded_[0-9]{3}\.dat$') { return }
+    $existedVal = Optional $Row 'existed' $true
+    if (![bool]$existedVal) { return }
+    $sz = Optional $Row 'size' $null
+    $sha = [string](Optional $Row 'sha256' '')
+    if ($null -ne $sz -and $sha -cmatch '^[A-Fa-f0-9]{64}$') {
+        [void]$Set.Add(([string][long]$sz + ':' + $sha.ToLowerInvariant()))
+    }
+}
 function Find-OrphanDatRows([string]$Directory, $Active) {
-    if ($null -eq $Active) { return @() }
     $liveContainers = Get-KfcContainerCount $Directory
     if ($null -eq $liveContainers) { return @() }
-    $origMap = @{}
-    foreach ($o in @($Active.state.originalFiles)) { $origMap[[string]$o.name] = $o }
+    $knownSignatures = New-Object 'Collections.Generic.HashSet[string]' ([StringComparer]::Ordinal)
+    if ($null -ne $Active -and $null -ne (Optional $Active 'state' $null)) {
+        foreach ($inst in @(Optional $Active.state 'installedFiles' @())) { Add-KnownDatSignature $knownSignatures $inst }
+    }
+    $base = Backup-Base $Directory
+    if ([IO.Directory]::Exists($base)) {
+        $baseItem = Get-Item -LiteralPath $base -Force -ErrorAction SilentlyContinue
+        if ($baseItem -and ($baseItem.Attributes -band [IO.FileAttributes]::ReparsePoint) -eq 0) {
+            foreach ($dir in @(Get-ChildItem -LiteralPath $base -Force -ErrorAction SilentlyContinue)) {
+                if (!$dir.PSIsContainer -or ($dir.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { continue }
+                if ($dir.Name -cnotmatch '^b[0-9]+-[a-f0-9]{16}-[a-f0-9]{16}-[a-f0-9]{32}$') { continue }
+                $statePath = [IO.Path]::Combine($dir.FullName, 'state.json')
+                if (![IO.File]::Exists($statePath)) { continue }
+                $stateItem = Get-Item -LiteralPath $statePath -Force -ErrorAction SilentlyContinue
+                if (!$stateItem -or $stateItem.PSIsContainer -or ($stateItem.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { continue }
+                try {
+                    $st = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json
+                    foreach ($inst in @(Optional $st 'installedFiles' @())) { Add-KnownDatSignature $knownSignatures $inst }
+                } catch { }
+            }
+        }
+    }
+    if ($null -ne $script:Legacy) {
+        foreach ($p in @(Optional $script:Legacy 'patches' @())) {
+            foreach ($f in @(Optional $p 'files' @())) { Add-KnownDatSignature $knownSignatures $f }
+        }
+    }
     $orphans = @()
-    foreach ($inst in @($Active.state.installedFiles)) {
-        $name = [string]$inst.name
-        if ($name -cnotmatch '^enshrouded_([0-9]{3})\.dat$' -or !$inst.existed) { continue }
+    foreach ($entry in @(Get-ChildItem -LiteralPath $Directory -Force -ErrorAction SilentlyContinue | Sort-Object Name)) {
+        if ($entry.PSIsContainer -or ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { continue }
+        $name = [string]$entry.Name
+        if ($name -cnotmatch '^enshrouded_([0-9]{3})\.dat$') { continue }
         $volNum = [int]$Matches[1]
         if ($volNum -lt $liveContainers) { continue }
-        if (!$origMap.ContainsKey($name) -or [bool]$origMap[$name].existed) { continue }
         $actual = FileRecord $Directory $name @($name)
-        if ($actual.existed -and (SameRecord $actual (ExpectedRecord $inst))) {
+        if (!$actual.existed) { continue }
+        $sig = [string][long]$actual.size + ':' + ([string]$actual.sha256).ToLowerInvariant()
+        if ($actual.size -eq 0 -or $knownSignatures.Contains($sig)) {
             $orphans += $actual
         }
     }
@@ -963,7 +1001,7 @@ function Invoke-Manager {
     Show-Banner
     Start-Step 1 '패키지 확인' '동적 번역 엔진과 복구 지원 파일을 검사합니다.'
     Load-Package; $packageFingerprint = Package-Fingerprint
-    Complete-Step 'R8 구성 파일을 확인했습니다.'
+    Complete-Step 'R9 구성 파일을 확인했습니다.'
 
     Start-Step 2 '게임 자동 찾기' '연결되지 않은 드라이브는 건너뛰고 Steam 설치 폴더를 찾습니다.'
     $candidate = Locate-Game; $directory = $candidate.directory; $base = Backup-Base $directory
@@ -1099,13 +1137,16 @@ function Invoke-Manager {
             }
         }
 
-        if ($kind -eq 'fresh_after_steam' -and $orphanRows.Count -gt 0 -and !$TestOnly) {
-            $rollbackRows = @(Capture-RollbackRows $directory $rollback $orphanRows $rollbackRows)
-            $transactionStarted = $true; $script:ResultState = 'cleaning_orphans'
-            $delStage = [IO.Path]::Combine($work, 'orphan-del')
-            foreach ($orow in $orphanRows) {
-                Commit-Rows $directory $delStage @([PSCustomObject]@{ name=$orow.name; existed=$false; size=$null; sha256=$null })
-                Say ('        이전 패치가 남긴 미참조 데이터 정리: ' + $orow.name) Gray
+        if ($Mode -eq 'Install' -and !$TestOnly) {
+            $orphanRows = @(Find-OrphanDatRows $directory $active)
+            if ($orphanRows.Count -gt 0) {
+                $rollbackRows = @(Capture-RollbackRows $directory $rollback $orphanRows $rollbackRows)
+                $transactionStarted = $true; $script:ResultState = 'cleaning_orphans'
+                $delStage = [IO.Path]::Combine($work, 'orphan-del')
+                foreach ($orow in $orphanRows) {
+                    Commit-Rows $directory $delStage @([PSCustomObject]@{ name=$orow.name; existed=$false; size=$null; sha256=$null })
+                    Say ('        이전 패치가 남긴 미참조 데이터 정리: ' + $orow.name) Gray
+                }
             }
         }
 

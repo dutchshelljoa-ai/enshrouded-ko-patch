@@ -25,7 +25,7 @@ $action = $env:ENSKO_R8_ACTION
 $offline = ($env:ENSKO_R8_OFFLINE -eq '1')
 if (!$action) {
     Write-Host ''
-    Write-Host 'Enshrouded 한국어 동적 자동 패치 (R8)' -ForegroundColor Cyan
+    Write-Host 'Enshrouded 한국어 동적 자동 패치 (R9)' -ForegroundColor Cyan
     Write-Host 'Steam 게임 업데이트와 온라인 최신 번역 사전에 자동 대응합니다.'
     Write-Host '게임을 종료한 뒤 원하는 작업을 선택하세요.'
     Write-Host ''
@@ -45,15 +45,15 @@ if (!$action) {
 $session = $null
 $exitCode = 1
 try {
-    if ($action -cne 'Locate') { Write-Host 'R8 내장 엔진과 패키지를 확인합니다.' }
+    if ($action -cne 'Locate') { Write-Host 'R9 내장 엔진과 패키지를 확인합니다.' }
     $payload = Open-R8Payload
     if ($action -ceq 'Export') {
         $exportPath = [IO.Path]::GetFullPath($env:ENSKO_R8_EXPORT)
         [void][IO.Directory]::CreateDirectory($exportPath)
         Assert-NoReparse $exportPath
         $exports = @{
-            'Enshrouded_KO_R8_Source.zip' = $payload
-            'R8-CmdBootstrap.ps1' = (Read-R8Block 'R8_BOOTSTRAP')
+            'Enshrouded_KO_R9_Source.zip' = $payload
+            'R9-CmdBootstrap.ps1' = (Read-R8Block 'R8_BOOTSTRAP')
         }
         foreach ($name in $exports.Keys) {
             $stream = [IO.File]::Open((Join-Path $exportPath $name), 'CreateNew', 'Write', 'None')
@@ -67,14 +67,14 @@ try {
     if ($action -cnotin @('Install', 'Restore', 'Locate')) { throw '지원하지 않는 작업입니다.' }
     $temp = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\') + '\'
     Assert-NoReparse $temp
-    $name = 'Enshrouded-KO-R8-' + [Guid]::NewGuid().ToString('N')
+    $name = 'Enshrouded-KO-R9-' + [Guid]::NewGuid().ToString('N')
     $session = [IO.Path]::GetFullPath((Join-Path $temp $name))
     if (!$session.StartsWith($temp, [StringComparison]::OrdinalIgnoreCase) -or (Test-Path -LiteralPath $session)) {
         $session = $null
-        throw 'R8 임시 폴더 경로가 올바르지 않습니다.'
+        throw 'R9 임시 폴더 경로가 올바르지 않습니다.'
     }
     [void][IO.Directory]::CreateDirectory($session)
-    $zip = Join-Path $session 'r8.zip'
+    $zip = Join-Path $session 'r9.zip'
     [IO.File]::WriteAllBytes($zip, $payload)
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $bundle = Join-Path $session 'package'

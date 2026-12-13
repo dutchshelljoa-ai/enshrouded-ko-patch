@@ -1,10 +1,10 @@
 {
     "schemaVersion":  1,
-    "catalogVersion":  "2026.12.11-r8",
-    "minEngineRevision":  8,
+    "catalogVersion":  "2026.12.14-r9",
+    "minEngineRevision":  9,
     "recommendedCmdUrl":  "https://github.com/dutchshelljoa-ai/enshrouded-ko-patch/releases/latest",
-    "publishedUtc":  "2026-12-11T13:34:14Z",
-    "notes":  "Steam 최신 빌드 자동 대응 동적 패처 + R7 세계관 기록 532편 검수 및 핵/넥서스 구분 반영",
+    "publishedUtc":  "2026-12-13T15:22:43Z",
+    "notes":  "잔여 .dat 컨테이너 크기 불일치로 인한 코어 리소스 패키지 오류 수정 + 번역 3,598건 포함",
     "catalog":  {
                     "format":  "json-gzip",
                     "url":  "https://raw.githubusercontent.com/dutchshelljoa-ai/enshrouded-ko-patch/main/catalog/translations.json.gz",
