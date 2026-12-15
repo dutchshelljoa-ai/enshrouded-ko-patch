@@ -1,4 +1,4 @@
-Enshrouded 한국어 동적 자동 패치 R9
+Enshrouded 한국어 동적 자동 패치 R10
 동적 KFC4 번역 생성 + GitHub 온라인 번역 사전 자동 업데이트
 
 [사용 방법]

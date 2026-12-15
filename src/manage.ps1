@@ -26,7 +26,7 @@ $script:CurrentStep = 0
 $script:DetectedDirectory = ''
 $script:DetectedBackup = ''
 $script:ExitCode = 0
-$script:InstallerRevision = 9
+$script:InstallerRevision = 10
 $script:EngineUpdateRequired = $false
 $script:RecommendedCmdUrl = ''
 
@@ -233,10 +233,10 @@ function Quote-Argument([string]$Value) {
 }
 function Show-Banner {
     if ($Mode -eq 'Locate' -or $ElevatedChild) { return }
-    try { $Host.UI.RawUI.WindowTitle = 'Enshrouded - 한국어 동적 자동 패치 (R9)' } catch { }
+    try { $Host.UI.RawUI.WindowTitle = 'Enshrouded - 한국어 동적 자동 패치 (R10)' } catch { }
     Say ''
     Say ' ============================================================' Cyan
-    Say '  ENSHROUDED  |  한국어 동적 자동 패치 (R9)' White
+    Say '  ENSHROUDED  |  한국어 동적 자동 패치 (R10)' White
     $sub = if ($Mode -eq 'Restore') { '  설치 전 원본으로 복구' } elseif ($Offline) { '  오프라인 모드 - 내장 번역으로 현재 빌드 동적 패치' } else { '  최신 번역 사전 확인 후 현재 Steam 빌드에 자동 패치' }
     Say $sub Cyan
     Say ' ============================================================' Cyan
@@ -669,6 +669,36 @@ function Assert-Core([string]$Directory, $Rows) {
         if (!(SameRecord (FileRecord $Directory $name @($name)) (ExpectedRecord $r))) { throw ('게임 핵심 파일이 백업 당시와 다릅니다. 이전 빌드 백업은 복구하지 않습니다: ' + $name) }
     }
 }
+function Get-KfcResourceLayoutHash([string]$KfcPath) {
+    try {
+        Assert-NoLink $KfcPath
+        if (![IO.File]::Exists($KfcPath)) { return $null }
+        $bytes = [IO.File]::ReadAllBytes($KfcPath)
+        if ($bytes.LongLength -lt 144 -or [Text.Encoding]::ASCII.GetString($bytes, 0, 4) -cne 'KFC4') { return $null }
+        $locRel = [BitConverter]::ToUInt32($bytes, 48); $locCnt = [BitConverter]::ToUInt32($bytes, 52)
+        $chRel = [BitConverter]::ToUInt32($bytes, 136); $chCnt = [BitConverter]::ToUInt32($bytes, 140)
+        $locAt = [long]48 + [long]$locRel; $locLen = [long]$locCnt * 12
+        $chAt = [long]136 + [long]$chRel; $chLen = [long]$chCnt * 20
+        if ($locCnt -le 0 -or $chCnt -le 0 -or $locAt -lt 0 -or ($locAt + $locLen) -gt $bytes.LongLength -or $chAt -lt 0 -or ($chAt + $chLen) -gt $bytes.LongLength) { return $null }
+        $combined = New-Object byte[] ([int]($locLen + $chLen))
+        [Buffer]::BlockCopy($bytes, [int]$locAt, $combined, 0, [int]$locLen)
+        [Buffer]::BlockCopy($bytes, [int]$chAt, $combined, [int]$locLen, [int]$chLen)
+        return (Get-BytesSha256 $combined)
+    } catch { return $null }
+}
+function Test-PartialResourceRestore([string]$Directory, $Active) {
+    if ($null -eq $Active -or $null -eq (Optional $Active 'state' $null)) { return $false }
+    $instKfc = @($Active.state.installedFiles | Where-Object { [string]$_.name -ceq 'enshrouded.kfc' -and [bool]$_.existed })
+    $instRes = @($Active.state.installedFiles | Where-Object { [string]$_.name -ceq 'enshrouded.kfc_resources' -and [bool]$_.existed })
+    $origKfc = @($Active.state.originalFiles | Where-Object { [string]$_.name -ceq 'enshrouded.kfc' -and [bool]$_.existed })
+    $origRes = @($Active.state.originalFiles | Where-Object { [string]$_.name -ceq 'enshrouded.kfc_resources' -and [bool]$_.existed })
+    if ($instKfc.Count -ne 1 -or $instRes.Count -ne 1 -or $origKfc.Count -ne 1 -or $origRes.Count -ne 1) { return $false }
+    if (SameRecord (FileRecord $Directory 'enshrouded.kfc' $script:IndexNames) $instKfc[0]) { return $false }
+    if (!(SameRecord (FileRecord $Directory 'enshrouded.kfc_resources' $script:IndexNames) $instRes[0])) { return $false }
+    $liveLayout = Get-KfcResourceLayoutHash (ChildPath $Directory 'enshrouded.kfc' $script:IndexNames)
+    $origLayout = Get-KfcResourceLayoutHash (ChildPath $Active.folder 'enshrouded.kfc' $script:IndexNames)
+    return ($null -ne $liveLayout -and $null -ne $origLayout -and $liveLayout -ceq $origLayout)
+}
 function Get-State([string]$Directory, $Candidate, $Active) {
     if ($null -eq $Active) { return 'fresh' }
     if (Rows-Match $Directory $Active.state.installedFiles) {
@@ -677,7 +707,10 @@ function Get-State([string]$Directory, $Candidate, $Active) {
         return 'installed'
     }
     foreach ($r in @($Active.state.installedFiles | Where-Object { $script:IndexNames -ccontains [string]$_.name })) {
-        if (SameRecord (FileRecord $Directory $r.name $script:IndexNames) $r) { return 'steam_repair' }
+        if (SameRecord (FileRecord $Directory $r.name $script:IndexNames) $r) {
+            if (Test-PartialResourceRestore $Directory $Active) { return 'partial_after_steam' }
+            return 'steam_repair'
+        }
     }
     return 'fresh_after_steam'
 }
@@ -926,6 +959,7 @@ function Detect-Installation([string]$Directory, $Candidate) {
     if ($state -eq 'installed') {
         return [PSCustomObject]@{ kind='adaptive_local'; active=$active; local=[PSCustomObject]@{ folder=$active.folder; originalFiles=@($active.state.originalFiles); installedFiles=@($active.state.installedFiles); coreFiles=@($active.state.coreFiles) }; reason='verified_current_build_patch' }
     }
+    if ($state -eq 'partial_after_steam') { return [PSCustomObject]@{ kind='partial_after_steam'; active=$active; local=$null; reason='steam_hotfix_unchanged_resources' } }
     if ($state -eq 'steam_repair') { return [PSCustomObject]@{ kind='steam_repair'; active=$active; local=$null; reason='adaptive_build_core_or_mixed' } }
     $legacy = Read-Legacy $Directory $Candidate
     if ($legacy) { return [PSCustomObject]@{ kind=$legacy.kind; active=$active; local=$(if ($legacy.kind -eq 'legacy_local') { $legacy } else { $null }); reason='known_legacy' } }
@@ -1001,7 +1035,7 @@ function Invoke-Manager {
     Show-Banner
     Start-Step 1 '패키지 확인' '동적 번역 엔진과 복구 지원 파일을 검사합니다.'
     Load-Package; $packageFingerprint = Package-Fingerprint
-    Complete-Step 'R9 구성 파일을 확인했습니다.'
+    Complete-Step 'R10 구성 파일을 확인했습니다.'
 
     Start-Step 2 '게임 자동 찾기' '연결되지 않은 드라이브는 건너뛰고 Steam 설치 폴더를 찾습니다.'
     $candidate = Locate-Game; $directory = $candidate.directory; $base = Backup-Base $directory
@@ -1018,7 +1052,7 @@ function Invoke-Manager {
     if ($candidate.pausedUpdate) { Say '        업데이트 일시 정지 상태입니다. 현재 게임 파일과 백업 상태를 확인했습니다.' Green }
     $active = $installation.active; $local = $installation.local
 
-    if ($Mode -eq 'Restore' -and $null -eq $local -and $kind -ne 'steam_repair' -and $kind -ne 'fresh_after_steam') {
+    if ($Mode -eq 'Restore' -and $null -eq $local -and $kind -ne 'steam_repair' -and $kind -ne 'fresh_after_steam' -and $kind -ne 'partial_after_steam') {
         Complete-Step '현재 적용된 패치가 없습니다. 이전 빌드 백업을 덮어쓰지 않습니다.'
         Show-Result '복구할 패치 없음' '현재 게임 파일을 유지했습니다.'
         Emit-Result ([PSCustomObject]@{ status='PASS'; mode=$Mode; steamBuild=$candidate.steamBuild; unchanged=$true; changesPerformed=$false })
@@ -1026,10 +1060,10 @@ function Invoke-Manager {
     }
     if ($Mode -eq 'Install') { Assert-NoConflictingLoader $directory }
     if (!$TestOnly -and !(Test-WriteAccess $directory)) { Invoke-Elevated $candidate; return }
-    Complete-Step $(if ($local) { '정상 원본 백업을 확인했습니다.' } elseif ($kind -eq 'steam_repair') { '구버전 백업 대신 Steam 현재 원본 검증 복구를 준비합니다.' } elseif ($kind -eq 'fresh_after_steam') { 'Steam이 업데이트한 새 원본 상태입니다.' } else { '새 설치 상태입니다.' })
+    Complete-Step $(if ($local) { '정상 원본 백업을 확인했습니다.' } elseif ($kind -eq 'partial_after_steam') { 'Steam 핫픽스에서 미변경된 리소스 파일을 백업 원본으로 복구합니다.' } elseif ($kind -eq 'steam_repair') { '구버전 백업 대신 Steam 현재 원본 검증 복구를 준비합니다.' } elseif ($kind -eq 'fresh_after_steam') { 'Steam이 업데이트한 새 원본 상태입니다.' } else { '새 설치 상태입니다.' })
 
     $workBase = if ($TestOnly) { FullPath ([IO.Path]::GetTempPath()) } else { $base }
-    $work = $null; $lock = $null; $transactionStarted = $false; $rollbackRows = @(); $rollback = $null; $keepWork = $false; $markerBefore = $null; $report = $null; $restoredFirst = $false; $steamRepaired = $false
+    $work = $null; $lock = $null; $transactionStarted = $false; $rollbackRows = @(); $rollback = $null; $keepWork = $false; $markerBefore = $null; $report = $null; $restoredFirst = $false; $steamRepaired = $false; $testOriginalOverride = $null
     try {
         if (!$TestOnly) {
             [void][IO.Directory]::CreateDirectory($base)
@@ -1081,6 +1115,35 @@ function Invoke-Manager {
                 Show-Result '복구 완료' 'Steam에서 현재 버전의 원본을 검증 복구했습니다.'
                 Emit-Result ([PSCustomObject]@{ status='PASS'; mode=$Mode; steamBuild=$candidate.steamBuild; steamOriginalRepair=$true; changesPerformed=$true })
                 return
+            }
+        }
+
+        if ($kind -eq 'partial_after_steam') {
+            $origResRow = @($active.state.originalFiles | Where-Object { [string]$_.name -ceq 'enshrouded.kfc_resources' })[0]
+            $instResRow = @($active.state.installedFiles | Where-Object { [string]$_.name -ceq 'enshrouded.kfc_resources' })[0]
+            Assert-Rows $directory @($instResRow) 'Steam 핫픽스 이전 리소스 확인'
+            $partialStage = [IO.Path]::Combine($work, 'partial-restore')
+            Copy-Rows $active.folder $partialStage @($origResRow)
+            if (!$TestOnly) {
+                $rollbackRows = @(Capture-RollbackRows $directory $rollback @($instResRow) $rollbackRows)
+                Assert-SteamStable $candidate $steamHash
+                $transactionStarted = $true; $script:ResultState = 'restoring_partial_resources'
+                Commit-Rows $directory $partialStage @($origResRow)
+                Assert-Rows $directory @($origResRow) 'Steam 핫픽스 리소스 원본 복구 확인'
+                $restoredFirst = $true
+                Say '        Steam 핫픽스에서 미변경된 리소스 파일을 백업 원본으로 복구했습니다.' Green
+                $kind = 'fresh_after_steam'
+            } else {
+                Say '        검사 계획: 실제 설치에서는 백업 원본 리소스(enshrouded.kfc_resources)를 먼저 복구합니다.' Yellow
+                if ($Mode -eq 'Restore') {
+                    Emit-Result ([PSCustomObject]@{ status='PASS'; mode=$Mode; testOnly=$true; changesPerformed=$false; restoreFirst=$true })
+                    return
+                }
+                $partialOrigDir = [IO.Path]::Combine($work, 'partial-orig')
+                [void][IO.Directory]::CreateDirectory($partialOrigDir)
+                [IO.File]::Copy((ChildPath $directory 'enshrouded.kfc' $script:IndexNames), (ChildPath $partialOrigDir 'enshrouded.kfc' $script:IndexNames), $false)
+                [IO.File]::Copy((ChildPath $partialStage 'enshrouded.kfc_resources' $script:IndexNames), (ChildPath $partialOrigDir 'enshrouded.kfc_resources' $script:IndexNames), $false)
+                $testOriginalOverride = $partialOrigDir
             }
         }
 
@@ -1150,12 +1213,14 @@ function Invoke-Manager {
             }
         }
 
-        $originalDirectory = if ($TestOnly -and $local) { $local.folder } else { $directory }
+        $originalDirectory = if ($TestOnly -and $testOriginalOverride) { $testOriginalOverride } elseif ($TestOnly -and $local) { $local.folder } else { $directory }
         Load-Engine
         $dllPath = [IO.Path]::Combine($script:DataRoot, 'libzstd.dll')
         $json = ''
         try {
-            if ($TestOnly -and $local) {
+            if ($TestOnly -and $testOriginalOverride) {
+                $json = [EnsKo.Engine]::BuildFromOriginal($directory, $output, $activeCatalog.path, $dllPath, $testOriginalOverride)
+            } elseif ($TestOnly -and $local) {
                 $json = [EnsKo.Engine]::BuildFromOriginal($directory, $output, $activeCatalog.path, $dllPath, $local.folder)
             } else {
                 $json = [EnsKo.Engine]::Build($directory, $output, $activeCatalog.path, $dllPath)

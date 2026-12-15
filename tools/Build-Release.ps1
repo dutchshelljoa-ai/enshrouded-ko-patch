@@ -2,8 +2,8 @@
     [Parameter(Mandatory=$true)][string]$RepoOwner,
     [string]$RepoName = 'enshrouded-ko-patch',
     [string]$Branch = 'main',
-    [string]$CatalogVersion = '2026.12.14-r9',
-    [string]$Notes = '잔여 .dat 컨테이너 크기 불일치로 인한 코어 리소스 패키지 오류 수정 + 번역 3,598건 포함',
+    [string]$CatalogVersion = '2026.12.16-r10',
+    [string]$Notes = 'Steam 빌드 27410447 대응 및 부분 핫픽스 시 전체 무결성 검사 없이 리소스 원본 즉시 복구 지원 + 번역 3,598건 포함',
     [string]$OutputCmdPath = '',
     [string]$MirrorCmdPath = ''
 )
@@ -80,7 +80,7 @@ $rawBase = "https://raw.githubusercontent.com/$RepoOwner/$RepoName/$Branch"
 $latestObj = [PSCustomObject]@{
     schemaVersion = 1
     catalogVersion = $CatalogVersion
-    minEngineRevision = 9
+    minEngineRevision = 10
     recommendedCmdUrl = "https://github.com/$RepoOwner/$RepoName/releases/latest"
     publishedUtc = $publishedUtc
     notes = $Notes
@@ -125,8 +125,8 @@ try {
     $manifestObj = [PSCustomObject]@{
         schemaVersion = 1
         title = 'Enshrouded Korean adaptive patch'
-        installerRevision = 9
-        packageIdentity = 'Enshrouded_KO_R9'
+        installerRevision = 10
+        packageIdentity = 'Enshrouded_KO_R10'
         engineFile = 'engine.cs'
         catalogFile = 'translations.json'
         nativeDllFile = 'libzstd.dll'
